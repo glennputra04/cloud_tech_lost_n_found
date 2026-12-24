@@ -1,0 +1,19 @@
+{
+    "name": "lostfound/kampus",
+    "description": "Lost & Found Kampus",
+    "type": "project",
+    "require": {
+        "php": ">=8.2",
+        "ext-exif": "*",
+        "ext-gd": "*",
+        "ext-pdo_mysql": "*",
+        "aws/aws-sdk-php": "^3.300"
+    },
+    "scripts": {
+        "pre-autoload-dump": "Aws\\Script\\Composer\\Composer::removeUnusedServices"
+    },
+    "extra": {
+        "aws/aws-sdk-php": ["S3", "Rekognition"]
+    },
+    "config": { "optimize-autoloader": true, "sort-packages": true }
+}

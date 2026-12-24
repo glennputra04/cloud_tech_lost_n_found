@@ -1,0 +1,5 @@
+# Skrip harus memakai akhir baris LF supaya jalan di Linux
+* text=auto
+*.sh text eol=lf
+*.php text eol=lf
+*.sql text eol=lf

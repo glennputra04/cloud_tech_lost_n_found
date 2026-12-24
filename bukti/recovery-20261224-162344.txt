@@ -1,0 +1,16 @@
+16:23:50  Sebelum terminate: 2 target healthy (i-0c90e5bd5c6c62ec3, i-0685758b2304343b7)
+16:24:05  EC2 i-0c90e5bd5c6c62ec3 di-terminate
+16:24:32  ALB berhenti memakai i-0c90e5bd5c6c62ec3, target tersisa i-0685758b2304343b7: healthy
+16:25:23  Pengganti i-03b8c7f7f83da6242 terdaftar di Target Group
+16:25:41  Pengganti i-03b8c7f7f83da6242 healthy
+Recovery time: 1 menit 40 detik (ketelitian sekitar 5-10 detik karena status dibaca berkala)
+Akses web: 46 dari 51 berhasil (90.2%)
+Gagal pada: 16:24:05=502 16:24:09=502 16:24:17=000 16:24:24=000 16:24:34=000
+  dijawab ip-10-0-2-64: 43 kali
+  dijawab ip-10-0-1-33: 3 kali
+Aktivitas ASG:
+2026-12-24T09:25:17.454000+00:00	2026-12-24T09:25:22+00:00	Successful	Launching a new EC2 instance: i-03b8c7f7f83da6242
+2026-12-24T09:25:15.741000+00:00	2026-12-24T09:25:47+00:00	Successful	Terminating EC2 instance: i-0c90e5bd5c6c62ec3
+2026-12-24T09:22:27.539000+00:00	2026-12-24T09:22:32+00:00	Successful	Launching a new EC2 instance: i-0685758b2304343b7
+2026-12-24T09:22:27.512000+00:00	2026-12-24T09:22:32+00:00	Successful	Launching a new EC2 instance: i-0c90e5bd5c6c62ec3
+None

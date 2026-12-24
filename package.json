@@ -1,0 +1,11 @@
+{
+  "name": "lostfound-kampus",
+  "private": true,
+  "scripts": {
+    "css": "tailwindcss -i app/tailwind.css -o public/assets/app.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

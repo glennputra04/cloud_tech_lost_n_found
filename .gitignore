@@ -1,0 +1,14 @@
+# Rahasia: jangan pernah masuk Git
+*.pem
+*.ppk
+credentials
+.env
+config.php
+!config.example.php
+
+# Hasil build dan paket
+vendor/
+node_modules/
+
+# Materi dosen (berkas besar, bukan bagian source)
+OneDrive_*.zip
