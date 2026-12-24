@@ -1,40 +1,53 @@
-<?php /** @var string $judul */ $p = pengguna(); $kini = basename($_SERVER['SCRIPT_NAME']);
-$tautan = fn(string $hal) => 'rounded-lg px-3 py-2 text-sm font-medium ' . ($kini === $hal ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-100'); ?>
+<?php /** @var string $judul */ $penuh ??= false; // penuh: isi halaman selebar layar, tanpa bingkai
+$p = pengguna(); $kini = basename($_SERVER['SCRIPT_NAME']);
+$tautan = fn(string $hal) => 'flex min-h-11 items-center rounded-lg px-3 text-sm font-medium transition ' . ($kini === $hal ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'); ?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($judul) ?> | Lost &amp; Found Kampus</title>
+    <link rel="icon" href="<?= aset('ikon.svg') ?>" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="<?= aset('app.css') ?>">
     <script src="<?= aset('app.js') ?>" defer></script>
 </head>
-<body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-800 antialiased">
-<header class="border-b border-slate-200 bg-white">
-    <nav class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-1 px-4 py-3" aria-label="Navigasi utama">
-        <a href="index.php" class="flex w-full items-center gap-2 font-bold text-slate-900 sm:mr-auto sm:w-auto">
-            <svg class="size-8 rounded-lg bg-indigo-600 p-1.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/></svg>
+<body class="flex min-h-screen flex-col bg-white font-sans text-slate-800 antialiased">
+<a href="#isi" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">Langsung ke isi</a>
+<header class="sticky top-0 z-30 border-b border-slate-200 bg-white">
+    <nav class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-1 px-4 py-2.5" aria-label="Navigasi utama">
+        <a href="index.php" class="mr-auto flex items-center gap-2.5 py-1 font-bold tracking-tight text-slate-900">
+            <span class="grid size-9 place-items-center rounded-xl bg-indigo-600 text-white"><?= ikon('cari') ?></span>
             Lost &amp; Found Kampus
         </a>
-        <a href="index.php" class="<?= $tautan('index.php') ?>">Beranda</a>
-        <a href="lapor.php" class="<?= $tautan('lapor.php') ?>">Lapor Barang</a>
-        <?php if (adalah_admin()): ?><a href="admin.php" class="<?= $tautan('admin.php') ?>">Admin</a><?php endif ?>
-        <?php if ($p): ?>
-            <form method="post" action="login.php" class="flex items-center gap-2">
+        <button type="button" data-menu="menu" aria-expanded="false" aria-controls="menu" aria-label="Menu" class="grid size-11 place-items-center rounded-lg text-slate-700 hover:bg-slate-100 md:hidden"><?= ikon('menu', 'size-6') ?></button>
+        <div id="menu" class="hidden w-full flex-col gap-1 pb-2 pt-3 md:flex md:w-auto md:flex-row md:items-center md:p-0">
+            <a href="index.php" class="<?= $tautan('index.php') ?>">Beranda</a>
+            <a href="lapor.php" class="<?= $tautan('lapor.php') ?>">Lapor barang</a>
+            <?php if (adalah_admin()): ?><a href="admin.php" class="<?= $tautan('admin.php') ?>">Admin</a><?php endif ?>
+            <?php if ($p): ?>
+            <form method="post" action="login.php" class="flex items-center gap-2 border-slate-200 md:ml-2 md:border-l md:pl-3">
                 <?= input_csrf() ?>
-                <span class="hidden text-sm text-slate-500 md:inline">Halo, <?= e($p['nama']) ?></span>
-                <button name="aksi" value="logout" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">Logout</button>
+                <span class="grid size-9 place-items-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-700" aria-hidden="true"><?= e(mb_strtoupper(mb_substr($p['nama'], 0, 1))) ?></span>
+                <span class="max-w-32 truncate text-sm font-medium text-slate-700"><?= e($p['nama']) ?></span>
+                <button name="aksi" value="logout" class="min-h-11 rounded-lg px-3 text-sm font-medium text-slate-600 hover:bg-slate-100">Logout</button>
             </form>
-        <?php else: ?>
+            <?php else: ?>
             <a href="login.php" class="<?= $tautan('login.php') ?>">Login</a>
-        <?php endif ?>
+            <a href="daftar.php" class="tombol md:ml-1">Daftar</a>
+            <?php endif ?>
+        </div>
     </nav>
 </header>
-<main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+<div class="pointer-events-none fixed inset-x-4 top-20 z-40 flex flex-col items-center gap-3 sm:left-auto sm:right-6 sm:w-96 sm:items-stretch">
 <?php foreach (ambil_pesan() as $m):
-    $warna = ['sukses' => 'border-green-200 bg-green-50 text-green-800', 'gagal' => 'border-red-200 bg-red-50 text-red-800'][$m['jenis']] ?? 'border-indigo-200 bg-indigo-50 text-indigo-800'; ?>
-    <p role="status" class="mb-6 rounded-xl border px-4 py-3 text-sm <?= $warna ?>"><?= e($m['isi']) ?></p>
+    $warna = ['sukses' => 'bg-green-700', 'gagal' => 'bg-red-700'][$m['jenis']] ?? 'bg-slate-800'; ?>
+    <div role="status" data-pesan="<?= e($m['jenis']) ?>" class="pesan <?= $warna ?>">
+        <p class="flex-1 py-3"><?= e($m['isi']) ?></p>
+        <button type="button" aria-label="Tutup pesan" class="grid size-11 place-items-center rounded-lg hover:bg-white/15"><?= ikon('tutup') ?></button>
+    </div>
 <?php endforeach ?>
+</div>
+<main id="isi" class="w-full flex-1 <?= $penuh ? '' : 'mx-auto max-w-6xl px-4 py-10' ?>">

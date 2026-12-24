@@ -32,7 +32,8 @@ require __DIR__ . '/klaim.php';
 
 // Browser hanya boleh memuat isi dari situs ini, font Google, dan bucket foto kita.
 // Kalau ada skrip jahat yang lolos, browser tetap menolak menjalankannya.
-header("Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; "
+// connect-src 'self': JavaScript hanya boleh meminta data ke situs ini (dipakai filter status di beranda).
+header("Content-Security-Policy: default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self' https://fonts.googleapis.com; "
     . "font-src https://fonts.gstatic.com; img-src 'self' blob: https://" . konfigurasi()['bucket'] . '.s3.amazonaws.com; '
     . "form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
 

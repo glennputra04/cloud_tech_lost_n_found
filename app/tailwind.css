@@ -5,16 +5,116 @@
 @theme {
     --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
+@view-transition { navigation: auto; }
+/* Didaftarkan supaya ukuran lensa bisa dianimasikan */
+@property --s { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --r { syntax: "<length>"; inherits: true; initial-value: 0px; }
+
 @layer base {
+    html { scroll-behavior: smooth; }
+    :root { accent-color: var(--color-indigo-600); caret-color: var(--color-indigo-600); scrollbar-color: var(--color-slate-400) transparent; }
     button:not(:disabled), select { cursor: pointer; }
+    :root { --halus: cubic-bezier(.16, 1, .3, 1); }
     :focus-visible { outline: 2px solid var(--color-indigo-500); outline-offset: 2px; }
+    ::-ms-reveal { display: none; } /* tombol lihat password bawaan Edge, sudah ada punya kita */
+    ::selection { background: var(--color-indigo-200); color: var(--color-indigo-950); }
 }
 @layer components {
-    .tombol { @apply inline-flex items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700; }
-    .tombol-sekunder { @apply inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50; }
-    .tombol-bahaya { @apply inline-flex items-center justify-center rounded-xl border border-red-200 bg-white px-4 py-2.5 text-sm font-semibold text-red-700 hover:bg-red-50; }
-    .isian { @apply block w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400; }
+    .tombol { @apply inline-flex min-h-11 items-center justify-center rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 active:scale-[0.98]; }
+    .tombol-sekunder { @apply inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50 active:scale-[0.98]; }
+    .tombol-bahaya { @apply inline-flex min-h-11 items-center justify-center rounded-xl border border-red-200 bg-white px-5 py-2.5 text-sm font-semibold text-red-700 transition hover:bg-red-50 active:scale-[0.98]; }
+    .tombol-terang { @apply inline-flex min-h-12 items-center justify-center rounded-xl bg-amber-400 px-6 py-3 font-semibold text-indigo-950 transition hover:bg-amber-300 active:scale-[0.98]; }
+    .tombol-garis { @apply inline-flex min-h-12 items-center justify-center rounded-xl border border-white/50 px-6 py-3 font-semibold text-white transition hover:bg-white/10 active:scale-[0.98]; }
+    .tautan { @apply font-semibold text-indigo-700 underline-offset-4 hover:underline; }
+    .isian { @apply block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base text-slate-900 transition placeholder:text-slate-500 hover:border-slate-400 sm:text-sm; }
     .label { @apply mb-1.5 block text-sm font-medium text-slate-700; }
-    .petunjuk { @apply mt-1.5 text-xs text-slate-500; }
-    .panel { @apply rounded-2xl border border-slate-200 bg-white p-6 shadow-sm; }
+    .petunjuk { @apply mt-1.5 text-sm text-slate-600; }
+    .judul { @apply text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl; }
+    .panel { @apply rounded-2xl border border-slate-200 bg-white p-6; }
+    .pil { @apply inline-flex min-h-11 items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 transition hover:border-indigo-400 hover:text-indigo-700 aria-[current]:border-indigo-600 aria-[current]:bg-indigo-600 aria-[current]:text-white; }
+    .kartu { @apply flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-xl hover:shadow-indigo-950/10; }
+    .zona { @apply flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-slate-300 px-4 py-7 text-center transition; }
+    .zona[data-atas] { @apply border-indigo-600 bg-indigo-50; }
+    .kuat { @apply h-1.5 rounded-full bg-slate-200 transition-colors; }
+    .kuat[data-nyala="1"] { @apply bg-red-500; }
+    .kuat[data-nyala="2"] { @apply bg-amber-500; }
+    .kuat[data-nyala="3"] { @apply bg-green-600; }
+    .pesan { @apply pointer-events-auto flex w-full items-start gap-2 rounded-xl py-1 pl-4 pr-1 text-sm font-medium text-white shadow-xl; animation: masuk .5s cubic-bezier(.16, 1, .3, 1); }
+    .dialog { @apply m-auto rounded-2xl; }
+    .dialog::backdrop { @apply bg-indigo-950/70; }
+    .label-foto { @apply min-h-11 rounded-full border border-white/40 px-3.5 text-sm font-medium text-indigo-200 transition hover:border-white aria-pressed:border-white/80 aria-pressed:bg-white/15 aria-pressed:text-white; }
+    .label-foto[aria-pressed="true"][data-sama] { @apply border-amber-400 bg-amber-400 text-indigo-950; } /* label yang ada di kedua foto */
+    .batang { @apply h-full w-2/5 rounded-full bg-amber-400 transition-[width] duration-500; }
+
+    /* Hero: foto digelapkan, lalu lensa mengikuti kursor dan memperlihatkan foto aslinya */
+    .hero { @apply relative isolate overflow-hidden bg-indigo-950 [--pusat:88px] lg:[--pusat:45%]; --x: 70%; --y: 38%; --r: 0px; transition: --r .7s var(--halus); }
+    .hero-gelap { @apply absolute inset-0 bg-indigo-950/60; }
+    /* Foto pertama dibuka dengan cahaya putih: titik terang di tengah meledak keluar, tirai gelap terbuka mengikutinya,
+       dan lampu meja di foto menyala. Mulai setelah fotonya selesai dimuat (app.js memasang data-nyala).
+       --s = jarak tepi cahaya dari pusatnya, --pusat = letak pusatnya dari atas */
+    .hero-lampu { @apply pointer-events-none opacity-55 mix-blend-screen; }
+    .hero-tirai { @apply pointer-events-none absolute inset-0 opacity-0; background: radial-gradient(circle at 50% var(--pusat), transparent calc(var(--s) - 22vmax), var(--color-indigo-950) var(--s)); animation: tirai-cadangan .8s 4s backwards; } /* cadangan kalau JavaScript mati */
+    /* Sinar digambar sekali lalu hanya diperbesar, supaya ringan. Jari-jarinya 32vmax x 2.6, kira-kira sama dengan akhir --s */
+    .hero-sinar { @apply pointer-events-none absolute left-1/2 top-(--pusat) -ml-[32vmax] -mt-[32vmax] size-[64vmax] rounded-full opacity-0; will-change: transform, opacity; }
+    .hero-sinar::before, .hero-sinar::after { @apply absolute inset-0 rounded-full; content: ""; }
+    .hero-sinar::before { background: conic-gradient(transparent 0deg, transparent 6deg, rgb(255 255 255 / 0.10) 11deg, rgb(255 255 255 / 0.28) 15deg, rgb(255 255 255 / 0.10) 18deg, transparent 23deg, transparent 32deg, rgb(255 255 255 / 0.15) 36deg, rgb(255 255 255 / 0.43) 39deg, rgb(255 255 255 / 0.15) 42deg, transparent 46deg, transparent 51deg, rgb(255 255 255 / 0.15) 55deg, rgb(255 255 255 / 0.42) 58deg, rgb(255 255 255 / 0.15) 61deg, transparent 65deg, transparent 67deg, rgb(255 255 255 / 0.09) 73deg, rgb(255 255 255 / 0.25) 77deg, rgb(255 255 255 / 0.09) 81deg, transparent 86deg, transparent 89deg, rgb(255 255 255 / 0.19) 94deg, rgb(255 255 255 / 0.55) 98deg, rgb(255 255 255 / 0.19) 102deg, transparent 108deg, transparent 111deg, rgb(255 255 255 / 0.16) 115deg, rgb(255 255 255 / 0.47) 119deg, rgb(255 255 255 / 0.16) 122deg, transparent 127deg, transparent 138deg, rgb(255 255 255 / 0.13) 144deg, rgb(255 255 255 / 0.38) 148deg, rgb(255 255 255 / 0.13) 153deg, transparent 159deg, transparent 170deg, rgb(255 255 255 / 0.20) 174deg, rgb(255 255 255 / 0.56) 177deg, rgb(255 255 255 / 0.20) 180deg, transparent 184deg, transparent 189deg, rgb(255 255 255 / 0.09) 193deg, rgb(255 255 255 / 0.27) 196deg, rgb(255 255 255 / 0.09) 200deg, transparent 204deg, transparent 209deg, rgb(255 255 255 / 0.10) 215deg, rgb(255 255 255 / 0.29) 221deg, rgb(255 255 255 / 0.10) 226deg, transparent 232deg, transparent 240deg, rgb(255 255 255 / 0.13) 246deg, rgb(255 255 255 / 0.37) 251deg, rgb(255 255 255 / 0.13) 256deg, transparent 262deg, transparent 269deg, rgb(255 255 255 / 0.09) 273deg, rgb(255 255 255 / 0.24) 276deg, rgb(255 255 255 / 0.09) 279deg, transparent 283deg, transparent 287deg, rgb(255 255 255 / 0.14) 293deg, rgb(255 255 255 / 0.39) 298deg, rgb(255 255 255 / 0.14) 303deg, transparent 309deg, transparent 314deg, rgb(255 255 255 / 0.14) 320deg, rgb(255 255 255 / 0.40) 324deg, rgb(255 255 255 / 0.14) 329deg, transparent 335deg, transparent 360deg); mask: radial-gradient(closest-side, #000, rgb(0 0 0 / .7) 45%, rgb(0 0 0 / .25) 75%, transparent); }
+    .hero-sinar::after { background: radial-gradient(closest-side, #fff 0, rgb(255 255 255 / .92) 10%, rgb(255 255 255 / .6) 26%, rgb(255 255 255 / .34) 48%, rgb(255 255 255 / .26) 66%, rgb(255 255 255 / .1) 86%, transparent); }
+    .hero[data-nyala] .hero-tirai { animation: tirai 2.2s backwards; }
+    .hero[data-nyala] .hero-sinar { animation: sinar 2.2s backwards; }
+    .hero[data-nyala] .hero-lampu { animation: lampu 3.4s ease-out backwards; }
+    .hero-foto { @apply absolute inset-0 size-full object-cover; object-position: 85% 70%; }
+    .hero-terang { @apply absolute inset-0 bg-cover; background-image: url("img/hero.webp"); background-position: 85% 70%; mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 99%, transparent); }
+    .hero-lensa { @apply absolute left-0 top-0 rounded-full border-4 border-white shadow-2xl; width: calc(var(--r) * 2); height: calc(var(--r) * 2); translate: calc(var(--x) - 50%) calc(var(--y) - 50%); opacity: 0; transition: opacity .3s; }
+    .hero[data-hidup] .hero-lensa { opacity: 1; }
+    /* Halaman dibuka: judul naik per baris, lalu isi di bawahnya menyusul */
+    .baris { @apply block; animation: baris .8s var(--jeda, 0s) var(--halus) backwards; }
+    .muncul { animation: muncul .6s var(--jeda, .3s) var(--halus) backwards; }
+    .bingkai-foto { animation: buka-lensa 1.1s var(--halus) backwards; }
+
+    /* Rak loker di atas footer, bisa digeser ke samping */
+    .loker { @apply overflow-x-auto overscroll-x-contain bg-indigo-950 select-none focus-visible:-outline-offset-4 focus-visible:outline-white; }
+    .loker[data-siap] { @apply cursor-grab active:cursor-grabbing; scrollbar-width: none; } /* digeser dengan seret, usap, atau tombol panah keyboard */
+
+    /* Barang melayang di latar beranda, digambar latar.js */
+    .latar { @apply pointer-events-none absolute inset-0 -z-10 size-full; }
+
+    /* Cahaya kecil yang mengikuti kursor. --mx dan --my diisi app.js */
+    .ubin { @apply relative block aspect-square overflow-hidden rounded-2xl bg-indigo-950; }
+    .ubin::after { @apply absolute inset-0 opacity-0 transition-opacity duration-300; content: ""; background: radial-gradient(circle 11rem at var(--mx, 50%) var(--my, 50%), transparent 35%, --alpha(var(--color-indigo-950) / 55%)); }
+    [data-cahaya][data-hidup] .ubin::after { opacity: 1; }
+    .ajakan-terang { @apply absolute inset-0 -z-10 size-full object-cover opacity-0 transition-opacity duration-300; mask-image: radial-gradient(circle 13rem at var(--mx, 50%) var(--my, 50%), #000 35%, transparent); }
+    [data-hidup] > .ajakan-terang { opacity: 1; }
+
+    /* Keadaan sebelum bagian ini terlihat. Atributnya dipasang app.js, jadi tanpa JavaScript semuanya tetap tampil */
+    [data-gelombang="siap"] img { filter: brightness(.3) saturate(.3); }
+    [data-cocok="siap"] .label-foto { opacity: 0; }
+    .gelap { @apply absolute inset-0 bg-indigo-950/70 opacity-0; }
+    [data-cocok="siap"] .gelap { opacity: 1; }
+    .garis-pindai { @apply absolute inset-0 border-b-2 border-amber-400 bg-linear-to-t from-amber-400/35 to-transparent to-40% opacity-0; }
+    .pilih-temuan { @apply block size-18 cursor-pointer overflow-hidden rounded-xl border-2 border-white/30 transition hover:border-white has-checked:border-amber-400 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-white; }
+
+    /* Contoh pemeriksaan klaim: kartu ditumpuk di tempat yang sama supaya tinggi kotaknya tetap */
+    [data-main] .tumpuk > li { grid-area: 1 / 1; }
+    [data-main] .tumpuk > li:not([data-kini]), [data-main] li:not([data-putus-ku]) [data-alasan] { visibility: hidden; }
+    .cap { @apply absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-12 whitespace-nowrap rounded-lg border-4 bg-white px-3 py-1 text-xl font-extrabold uppercase; }
+    .cap[data-cap="setuju"] { @apply border-green-700 text-green-800; }
+    .cap[data-cap="tolak"] { @apply border-red-700 text-red-700; }
+    #barang[aria-busy="true"] { @apply opacity-60 transition-opacity delay-150; }
+    .hero-temuan { @apply absolute left-0 top-0 whitespace-nowrap rounded-full bg-amber-400 px-4 py-2 text-sm font-bold text-indigo-950; animation: masuk .5s cubic-bezier(.16, 1, .3, 1); }
+}
+@keyframes masuk { from { opacity: 0; transform: translateY(-10px); } }
+@keyframes baris { from { clip-path: inset(0 0 100% 0); transform: translateY(45%); } to { clip-path: inset(0 0 -20% 0); } }
+@keyframes muncul { from { opacity: 0; transform: translateY(14px); } }
+@keyframes tirai { 0% { opacity: 1; --s: 0px; animation-timing-function: ease-out; } 22% { --s: 10vmax; animation-timing-function: cubic-bezier(.6, 0, .3, 1); } 95%, to { opacity: 1; --s: 108vmax; } }
+@keyframes sinar { 0% { opacity: 1; transform: scale(0); animation-timing-function: ease-out; } 22% { opacity: 1; transform: scale(.32) rotate(4deg); animation-timing-function: cubic-bezier(.6, 0, .3, 1); } 48% { opacity: 1; animation-timing-function: ease-in-out; } 95%, to { opacity: 0; transform: scale(2.6) rotate(16deg); } }
+@keyframes tirai-cadangan { from { opacity: 1; } }
+@keyframes lampu { from, 45% { opacity: 1; } } /* sangat terang saat baru menyala, lalu tenang */
+@keyframes buka-lensa { from { clip-path: circle(0 at 65% 35%); } to { clip-path: circle(150% at 65% 35%); } }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    @view-transition { navigation: none; }
+    /* Gerakan dimatikan, perubahan warna tetap ada supaya tombol terasa merespons */
+    *, ::before, ::after { animation: none !important; transition-property: color, background-color, border-color, opacity !important; }
+    .kartu:hover, .kartu:hover img { translate: none; scale: none; }
 }

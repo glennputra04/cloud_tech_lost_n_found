@@ -176,6 +176,19 @@ Rencana:
 - Estimasi dari harga resmi: 1 bulan penuh USD 63.46, 10 hari penuh USD 20.86, rencana hemat USD 7.29. Biaya aktual belum ada, jangan dikarang. API Cost Explorer ditagih per panggilan, jadi pengguna membaca angkanya di halaman lab.
 - 10B: presentasi 5-7 menit dan ZIP source/bukti tanpa rahasia. 10C: skrip cleanup, dijalankan hanya setelah semua bukti ada dan pengguna mengizinkan.
 
+## Tampilan baru (2026-12-24): SELESAI DI LAPTOP, BELUM DI AWS
+
+- `public/login.php` dan `public/daftar.php` terpisah. Beranda baru: hero dengan lensa yang mengikuti kursor, kategori bergambar, contoh skor Jaccard, contoh pemeriksaan klaim. Interaksi ada di `public/assets/app.js`.
+- Animasi (tema: cahaya yang mencari): lensa menyapu foto saat beranda dibuka, foto menyala bergiliran, filter status tanpa muat ulang (fetch, kartunya bergeser), foto dipindai lalu labelnya keluar, permainan "jadi admin" untuk tiga klaim, kata berganti di ajakan. Semua berhenti sendiri dan mati kalau pengguna memilih "kurangi gerakan".
+- Latar `public/assets/latar.js` (canvas) hanya di bagian bawah beranda, tidak di foto utama: barang melayang. Diklik berarti ketemu: cincin dan centang muncul, barangnya hilang, sekitar 6 detik kemudian barang lain masuk dari tepi. Atas permintaan pengguna tidak ada tombol jeda atau fitur mencari pasangan.
+- Foto pertama dibuka dengan cahaya putih yang menyebar dari tengah dan menyalakan lampu meja di foto (`public/assets/img/lampu.svg`, posisinya mengikuti `hero.webp`: kalau fotonya diganti, file ini harus dibuat ulang).
+- Di atas footer semua halaman ada rak loker yang bisa digeser ke kiri dan kanan (`public/assets/loker.svg`, gambar buatan sendiri).
+- CSP ditambah `connect-src 'self'` di `app/bootstrap.php` untuk filter status.
+- Foto CC0 di `public/assets/img/`, sumbernya di `KREDIT-GAMBAR.md`.
+- Skill Impeccable (v4.13.20) ada di `.claude/skills/impeccable` atas permintaan pengguna: hanya panduan, hook dan program pengunduhnya tidak dipasang atau dijalankan. Diabaikan Git.
+- CSP tidak mengizinkan atribut style di HTML. Ubah gaya lewat kelas atau lewat `el.style` di JavaScript.
+- Supaya tampil di AWS: nyalakan `lostfound-web-dev`, `04-deploy.sh`, uji, `08-buat-ami.sh`, lalu instance refresh ASG. Butuh izin pengguna.
+
 ## Setup alat lokal (laptop Windows pengguna)
 
 - Workspace: `C:\Users\Hp\OneDrive\Dokumen\CloudTechProject` (repo Git, sejauh ini hanya berisi README.md dan file ini). Karena folder ini di OneDrive dan masuk Git, jangan simpan kredensial di sini.

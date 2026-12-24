@@ -23,18 +23,18 @@ $klaim = daftar_klaim();
 
 tampilkan('header', ['judul' => 'Admin']);
 ?>
-<h1 class="text-2xl font-bold text-slate-900">Admin</h1>
+<h1 class="text-3xl font-bold tracking-tight text-slate-900">Admin</h1>
 <dl class="mt-6 grid gap-4 sm:grid-cols-3">
     <?php foreach (NAMA_STATUS as $s => $nama): ?>
     <div class="panel flex items-center justify-between">
         <dt><span class="rounded-full px-2.5 py-1 text-xs font-semibold <?= WARNA_STATUS[$s] ?>"><?= $nama ?></span></dt>
-        <dd class="text-3xl font-bold text-slate-900"><?= $jumlah[$s] ?></dd>
+        <dd class="text-4xl font-extrabold tabular-nums tracking-tight text-slate-900"><?= $jumlah[$s] ?></dd>
     </div>
     <?php endforeach ?>
 </dl>
 
 <section class="mt-10">
-    <h2 class="text-xl font-bold text-slate-900">Klaim menunggu</h2>
+    <h2 class="judul">Klaim menunggu<?= $klaim ? ' (' . count($klaim) . ')' : '' ?></h2>
     <?php if (!$klaim): ?><p class="panel mt-4 text-sm text-slate-500">Tidak ada klaim yang perlu diperiksa.</p><?php endif ?>
     <?php foreach ($klaim as $k): ?>
     <article class="panel mt-4">
@@ -55,30 +55,34 @@ tampilkan('header', ['judul' => 'Admin']);
 </section>
 
 <section class="mt-10">
-    <h2 class="text-xl font-bold text-slate-900">Semua laporan</h2>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="judul">Semua laporan</h2>
+        <input type="search" data-saring="tabel-barang" aria-label="Saring laporan" placeholder="Saring nama, lokasi, atau status" class="isian max-w-xs">
+    </div>
     <div class="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
         <table class="w-full min-w-2xl text-left text-sm">
             <thead class="border-b border-slate-200 text-slate-500"><tr><th class="px-4 py-3 font-medium">Barang</th><th class="px-4 py-3 font-medium">Lokasi</th><th class="px-4 py-3 font-medium">Status</th><th class="px-4 py-3 font-medium">Ubah</th></tr></thead>
-            <tbody class="divide-y divide-slate-100">
+            <tbody id="tabel-barang" class="divide-y divide-slate-100">
             <?php foreach (semua_barang() as $b): ?>
-                <tr>
+                <tr data-teks="<?= e(mb_strtolower($b['nama'] . ' ' . $b['lokasi'] . ' ' . NAMA_STATUS[status_barang($b)])) ?>" class="hover:bg-slate-50">
                     <td class="px-4 py-3"><a href="detail.php?id=<?= (int) $b['id'] ?>" class="font-medium text-slate-900 hover:text-indigo-700"><?= e($b['nama']) ?></a><br><span class="text-slate-500"><?= tanggal_id($b['tanggal']) ?></span></td>
                     <td class="px-4 py-3 text-slate-600"><?= e($b['lokasi']) ?></td>
                     <td class="px-4 py-3"><?= badge($b) ?></td>
                     <td class="px-4 py-3">
                         <form method="post" class="flex items-center gap-2">
                             <?= input_csrf() ?><input type="hidden" name="barang_id" value="<?= (int) $b['id'] ?>">
-                            <select name="status" aria-label="Status <?= e($b['nama']) ?>" class="rounded-lg border border-slate-300 bg-white px-2 py-1.5">
+                            <select name="status" aria-label="Status <?= e($b['nama']) ?>" class="min-h-11 rounded-lg border border-slate-300 bg-white px-2">
                                 <option value="aktif"><?= NAMA_STATUS[$b['jenis']] ?></option><option value="diambil" <?= $b['status'] === 'diambil' ? 'selected' : '' ?>><?= NAMA_STATUS['diambil'] ?></option>
                             </select>
-                            <button name="aksi" value="ubah_status" class="rounded-lg px-2 py-1.5 font-medium text-indigo-700 hover:bg-indigo-50">Simpan</button>
-                            <button name="aksi" value="hapus" class="rounded-lg px-2 py-1.5 font-medium text-red-700 hover:bg-red-50" data-konfirmasi="Hapus laporan <?= e($b['nama']) ?>? Tidak bisa dibatalkan.">Hapus</button>
+                            <button name="aksi" value="ubah_status" class="min-h-11 rounded-lg px-3 font-medium text-indigo-700 hover:bg-indigo-50">Simpan</button>
+                            <button name="aksi" value="hapus" class="min-h-11 rounded-lg px-3 font-medium text-red-700 hover:bg-red-50" data-konfirmasi="Hapus laporan <?= e($b['nama']) ?>? Tidak bisa dibatalkan.">Hapus</button>
                         </form>
                     </td>
                 </tr>
             <?php endforeach ?>
             </tbody>
         </table>
+        <p class="px-4 py-8 text-center text-sm text-slate-500" data-saring-kosong hidden>Tidak ada laporan yang sesuai.</p>
     </div>
 </section>
 <?php tampilkan('footer');

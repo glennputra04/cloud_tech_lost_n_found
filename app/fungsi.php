@@ -5,7 +5,7 @@ const PER_HALAMAN = 8;
 const NAMA_STATUS = ['hilang' => 'Hilang', 'ditemukan' => 'Ditemukan', 'diambil' => 'Sudah diambil'];
 const WARNA_STATUS = [
     'hilang'    => 'bg-red-100 text-red-700',
-    'ditemukan' => 'bg-green-100 text-green-700',
+    'ditemukan' => 'bg-green-100 text-green-800',
     'diambil'   => 'bg-slate-200 text-slate-600',
 ];
 
@@ -26,6 +26,24 @@ function masukan(array $sumber, string $kunci): string
 function aset(string $nama): string
 {
     return "assets/$nama?v=" . substr(md5_file(__DIR__ . "/../public/assets/$nama"), 0, 8);
+}
+
+/** Ikon garis sederhana, digambar langsung di HTML. */
+function ikon(string $nama, string $kelas = 'size-5'): string
+{
+    $gambar = [
+        'cari'    => '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/>',
+        'lokasi'  => '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/>',
+        'tanggal' => '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+        'foto'    => '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10.500" r="1.500"/><path d="m4 18 5.500-5 3.500 3 3-2.500 4.500 4"/>',
+        'panah'   => '<path d="M5 12h14M13 6l6 6-6 6"/>',
+        'tutup'   => '<path d="M6 6l12 12M18 6 6 18"/>',
+        'menu'    => '<path d="M4 7h16M4 12h16M4 17h16"/>',
+        'mata'    => '<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12Z"/><circle cx="12" cy="12" r="3"/>',
+        'tautan'  => '<path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/>',
+        'cek'     => '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
+    ][$nama];
+    return '<svg class="' . $kelas . ' shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $gambar . '</svg>';
 }
 
 function tampilkan(string $view, array $data = []): void

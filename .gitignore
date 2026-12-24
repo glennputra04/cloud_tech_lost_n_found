@@ -12,3 +12,6 @@ node_modules/
 
 # Materi dosen (berkas besar, bukan bagian source)
 OneDrive_*.zip
+
+# Alat bantu desain, bukan bagian aplikasi
+.claude/

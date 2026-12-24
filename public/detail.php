@@ -26,13 +26,18 @@ $cocok = barang_cocok($barang);
 
 tampilkan('header', ['judul' => $barang['nama']]);
 ?>
-<a href="index.php" class="text-sm font-medium text-indigo-700 hover:underline">Kembali ke daftar barang</a>
-<div class="mt-4 grid items-start gap-8 lg:grid-cols-2">
-    <img src="<?= e($barang['foto_url']) ?>" alt="Foto <?= e($barang['nama']) ?>" class="max-h-[32rem] w-full rounded-2xl border border-slate-200 bg-slate-100 object-contain">
+<div class="flex flex-wrap items-center justify-between gap-3">
+    <a href="index.php#barang" class="tautan text-sm">Kembali ke daftar barang</a>
+    <button type="button" class="pil" data-salin-tautan><?= ikon('tautan', 'size-4') ?><span>Salin tautan</span></button>
+</div>
+<div class="mt-5 grid items-start gap-10 lg:grid-cols-[1.15fr_1fr]">
+    <button type="button" data-perbesar aria-label="Perbesar foto" class="group block cursor-zoom-in overflow-hidden rounded-3xl bg-slate-100 lg:sticky lg:top-24">
+        <img src="<?= e($barang['foto_url']) ?>" alt="Foto <?= e($barang['nama']) ?>" class="max-h-[34rem] min-h-64 w-full object-contain transition duration-500 group-hover:scale-[1.02]">
+    </button>
     <div>
         <?= badge($barang) ?>
-        <h1 class="mt-3 text-3xl font-bold tracking-tight text-slate-900"><?= e($barang['nama']) ?></h1>
-        <p class="mt-3 whitespace-pre-line text-slate-600"><?= e($barang['deskripsi']) ?></p>
+        <h1 class="mt-4 break-words text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl"><?= e($barang['nama']) ?></h1>
+        <p class="mt-4 whitespace-pre-line break-words text-slate-600"><?= e($barang['deskripsi']) ?></p>
         <dl class="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 text-sm">
             <dt class="text-slate-500">Lokasi</dt><dd class="font-medium"><?= e($barang['lokasi']) ?></dd>
             <dt class="text-slate-500">Tanggal</dt><dd class="font-medium"><?= tanggal_id($barang['tanggal']) ?></dd>
@@ -81,11 +86,12 @@ tampilkan('header', ['judul' => $barang['nama']]);
 
 <?php if ($cocok && $status !== 'diambil'): ?>
 <section class="mt-12">
-    <h2 class="text-xl font-bold text-slate-900">Mungkin cocok</h2>
-    <p class="mt-1 text-sm text-slate-500">Laporan <?= $barang['jenis'] === 'hilang' ? 'barang temuan' : 'barang hilang' ?> dengan label foto yang mirip.</p>
+    <h2 class="judul">Mungkin cocok</h2>
+    <p class="mt-1 text-slate-600">Laporan <?= $barang['jenis'] === 'hilang' ? 'barang temuan' : 'barang hilang' ?> dengan label foto yang mirip.</p>
     <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         <?php foreach ($cocok as $c) { tampilkan('kartu', $c); } ?>
     </div>
 </section>
 <?php endif ?>
+<dialog id="foto-besar" class="dialog max-h-[92vh] max-w-[94vw] bg-transparent" aria-label="Foto ukuran besar"></dialog>
 <?php tampilkan('footer');
