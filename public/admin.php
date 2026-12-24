@@ -18,20 +18,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     alihkan('admin.php');
 }
-$jumlah = jumlah_per_status();
+$jumlah = array_replace(array_fill_keys(array_keys(NAMA_STATUS), 0), jumlah_per_status()); // urutannya selalu sama dengan NAMA_STATUS
 $klaim = daftar_klaim();
 
 tampilkan('header', ['judul' => 'Admin']);
 ?>
 <h1 class="text-3xl font-bold tracking-tight text-slate-900">Admin</h1>
-<dl class="mt-6 grid gap-4 sm:grid-cols-3">
-    <?php foreach (NAMA_STATUS as $s => $nama): ?>
-    <div class="panel flex items-center justify-between">
-        <dt><span class="rounded-full px-2.5 py-1 text-xs font-semibold <?= WARNA_STATUS[$s] ?>"><?= $nama ?></span></dt>
-        <dd class="text-4xl font-extrabold tabular-nums tracking-tight text-slate-900"><?= $jumlah[$s] ?></dd>
-    </div>
-    <?php endforeach ?>
-</dl>
+<?php tampilkan('grafik', ['hari' => laporan_per_hari(), 'jumlah' => $jumlah, 'label' => label_terbanyak()]) ?>
 
 <section class="mt-10">
     <h2 class="judul">Klaim menunggu<?= $klaim ? ' (' . count($klaim) . ')' : '' ?></h2>
@@ -54,10 +47,11 @@ tampilkan('header', ['judul' => 'Admin']);
     <?php endforeach ?>
 </section>
 
-<section class="mt-10">
+<section class="mt-10 scroll-mt-20" id="semua-laporan">
     <div class="flex flex-wrap items-center justify-between gap-3">
         <h2 class="judul">Semua laporan</h2>
-        <input type="search" data-saring="tabel-barang" aria-label="Saring laporan" placeholder="Saring nama, lokasi, atau status" class="isian max-w-xs">
+        <label class="relative w-full max-w-xs text-slate-500 focus-within:text-indigo-600"><?= ikon('filter', 'pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2') ?>
+            <input type="search" data-filter="tabel-barang" aria-label="Filter laporan" placeholder="Filter nama, lokasi, status" class="isian pl-11"></label>
     </div>
     <div class="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
         <table class="w-full min-w-2xl text-left text-sm">
@@ -82,7 +76,7 @@ tampilkan('header', ['judul' => 'Admin']);
             <?php endforeach ?>
             </tbody>
         </table>
-        <p class="px-4 py-8 text-center text-sm text-slate-500" data-saring-kosong hidden>Tidak ada laporan yang sesuai.</p>
+        <p class="px-4 py-8 text-center text-sm text-slate-500" data-filter-kosong hidden>Tidak ada laporan yang sesuai.</p>
     </div>
 </section>
 <?php tampilkan('footer');

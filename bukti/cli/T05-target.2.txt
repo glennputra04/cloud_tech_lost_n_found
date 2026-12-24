@@ -1,0 +1,16 @@
+$ aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names lostfound-asg --query AutoScalingGroups[].{Nama:AutoScalingGroupName,Min:MinSize,Desired:DesiredCapacity,Max:MaxSize,HealthCheck:HealthCheckType,Server:Instances[].{Instance:InstanceId,AZ:AvailabilityZone,Status:LifecycleState,Kesehatan:HealthStatus}}
+-------------------------------------------------------------------
+|                    DescribeAutoScalingGroups                    |
++-----------+-----------------+-------+-------+-------------------+
+|  Desired  |   HealthCheck   |  Max  |  Min  |       Nama        |
++-----------+-----------------+-------+-------+-------------------+
+|  2        |  ELB            |  2    |  2    |  lostfound-asg    |
++-----------+-----------------+-------+-------+-------------------+
+||                            Server                             ||
+|+------------+-----------------------+------------+-------------+|
+||     AZ     |       Instance        | Kesehatan  |   Status    ||
+|+------------+-----------------------+------------+-------------+|
+||  us-east-1a|  i-00157815c94ae3e90  |  Healthy   |  InService  ||
+||  us-east-1b|  i-00d78fb58b52fa9da  |  Healthy   |  InService  ||
+|+------------+-----------------------+------------+-------------+|
+

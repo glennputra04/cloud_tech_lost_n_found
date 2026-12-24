@@ -1,0 +1,12 @@
+$ aws ec2 describe-subnets --filters Name=vpc-id,Values=vpc-0d31cca635d55d99f --query sort_by(Subnets,&CidrBlock)[].{Nama:Tags[?Key==`Name`]|[0].Value,CIDR:CidrBlock,AZ:AvailabilityZone,Subnet:SubnetId}
+----------------------------------------------------------------------------------
+|                                 DescribeSubnets                                |
++------------+---------------+----------------------+----------------------------+
+|     AZ     |     CIDR      |        Nama          |          Subnet            |
++------------+---------------+----------------------+----------------------------+
+|  us-east-1a|  10.0.1.0/24  |  lostfound-public-a  |  subnet-0ff508a118118b17d  |
+|  us-east-1a|  10.0.11.0/24 |  lostfound-db-a      |  subnet-074b05327cea734fd  |
+|  us-east-1b|  10.0.12.0/24 |  lostfound-db-b      |  subnet-0675abc6d5d91c9d8  |
+|  us-east-1b|  10.0.2.0/24  |  lostfound-public-b  |  subnet-0dba1e6b58b481b9c  |
++------------+---------------+----------------------+----------------------------+
+

@@ -86,6 +86,32 @@ function jumlah_per_status(): array
     return array_map('intval', $jumlah + ['hilang' => 0, 'ditemukan' => 0, 'diambil' => 0]);
 }
 
+/** Laporan masuk per tanggal WIB, termasuk hari tanpa laporan. @return array<string, array{hilang: int, ditemukan: int}> */
+function laporan_per_hari(int $hari = 14): array
+{
+    $wib = new DateTimeZone('Asia/Jakarta');
+    $awal = new DateTimeImmutable('today -' . ($hari - 1) . ' days', $wib);
+    $hasil = [];
+    for ($i = 0; $i < $hari; $i++) {
+        $hasil[$awal->modify("+$i days")->format('Y-m-d')] = ['hilang' => 0, 'ditemukan' => 0];
+    }
+    $q = db()->prepare('SELECT DATE(created_at + INTERVAL 7 HOUR) AS tgl, jenis, COUNT(*) AS n FROM items WHERE created_at >= ? GROUP BY tgl, jenis');
+    $q->execute([$awal->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d H:i:s')]);
+    foreach ($q as $b) {
+        if (isset($hasil[$b['tgl']])) {
+            $hasil[$b['tgl']][$b['jenis']] = (int) $b['n'];
+        }
+    }
+    return $hasil;
+}
+
+/** Label foto yang paling sering muncul. @return array<string, int> */
+function label_terbanyak(int $maks = 5): array
+{
+    return array_map('intval', db()->query("SELECT label, COUNT(*) AS n FROM item_labels GROUP BY label ORDER BY n DESC, label LIMIT $maks")
+        ->fetchAll(PDO::FETCH_KEY_PAIR));
+}
+
 // ---- Membuat dan mengubah laporan ----
 
 /** Baca dan periksa isian form lapor. @return array{0: array, 1: string[]} data dan pesan error */

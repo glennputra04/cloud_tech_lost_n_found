@@ -1,0 +1,9 @@
+$ aws s3api get-bucket-encryption --bucket lostfound-foto-3f85f472 --query ServerSideEncryptionConfiguration.Rules[].ApplyServerSideEncryptionByDefault
+---------------------
+|GetBucketEncryption|
++-------------------+
+|   SSEAlgorithm    |
++-------------------+
+|  AES256           |
++-------------------+
+

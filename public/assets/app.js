@@ -457,12 +457,56 @@ semua('[data-salin-tautan]').forEach((tombol) => tombol.addEventListener('click'
   setTimeout(() => { teks.textContent = 'Salin tautan'; }, 2500);
 }));
 
-// ---- Admin: saring tabel ----
-semua('[data-saring]').forEach((kolom) => {
-  const baris = semua('tr', document.getElementById(kolom.dataset.saring)), kosong = satu('[data-saring-kosong]');
+// ---- Admin: filter tabel ----
+semua('[data-filter]').forEach((kolom) => {
+  const baris = semua('tr', document.getElementById(kolom.dataset.filter)), kosong = satu('[data-filter-kosong]');
   kolom.addEventListener('input', () => {
     const kata = kolom.value.trim().toLowerCase();
     baris.forEach((b) => { b.hidden = !b.dataset.teks.includes(kata); });
     kosong.hidden = !kata || baris.some((b) => !b.hidden);
+  });
+  // Klik status di grafik: isi kolom filter, lalu tunjukkan tabelnya
+  semua('[data-isi-filter]').forEach((tombol) => tombol.addEventListener('click', () => {
+    kolom.value = tombol.dataset.isiFilter;
+    kolom.dispatchEvent(new Event('input'));
+    document.getElementById('semua-laporan').scrollIntoView();
+    kolom.focus({ preventScroll: true });
+  }));
+});
+
+// ---- Admin: angka tiap hari di grafik, lewat kursor, sentuhan, atau panah keyboard ----
+semua('[data-grafik]').forEach((grafik) => {
+  const hari = semua('[data-hari]', grafik), kotakAngka = satu('[data-petunjuk-grafik]', grafik);
+  let kini = -1;
+  const pilih = (i) => {
+    if (i === kini) return;
+    hari[kini]?.removeAttribute('data-pilih');
+    kini = i;
+    kotakAngka.hidden = i < 0;
+    if (i < 0) return;
+    const d = hari[i].dataset, judul = document.createElement('p');
+    hari[i].setAttribute('data-pilih', '');
+    judul.textContent = d.hari;
+    kotakAngka.replaceChildren(judul, ...[['ditemukan', 'Ditemukan'], ['hilang', 'Hilang']].map(([k, nama]) => {
+      const baris = document.createElement('p'), garis = document.createElement('i'), angka = document.createElement('b');
+      garis.dataset.warna = k;
+      angka.textContent = d[k];
+      baris.append(garis, angka, ` ${nama}`);
+      return baris;
+    }));
+    const slot = grafik.clientWidth / hari.length, kanan = (i + 1) * slot + 4; // di samping balok, supaya baloknya tidak tertutup
+    kotakAngka.style.left = `${i < hari.length / 2 ? kanan : i * slot - 4 - kotakAngka.offsetWidth}px`;
+  };
+  const dariKursor = (ev) => { const r = grafik.getBoundingClientRect(); pilih(Math.min(hari.length - 1, Math.max(0, Math.floor(((ev.clientX - r.left) / r.width) * hari.length)))); };
+  grafik.addEventListener('pointermove', dariKursor);
+  grafik.addEventListener('pointerdown', dariKursor);
+  grafik.addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse') pilih(-1); });
+  grafik.addEventListener('blur', () => pilih(-1));
+  grafik.addEventListener('keydown', (ev) => {
+    const arah = { ArrowLeft: -1, ArrowRight: 1 }[ev.key];
+    if (ev.key === 'Escape') pilih(-1);
+    if (!arah) return;
+    ev.preventDefault();
+    pilih(kini < 0 ? hari.length - 1 : Math.min(hari.length - 1, Math.max(0, kini + arah)));
   });
 });

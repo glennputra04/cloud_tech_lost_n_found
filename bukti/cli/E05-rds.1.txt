@@ -1,0 +1,16 @@
+$ aws rds describe-db-instances --db-instance-identifier lostfound-db --query DBInstances[].{Nama:DBInstanceIdentifier,Status:DBInstanceStatus,Mesin:Engine,Versi:EngineVersion,Kelas:DBInstanceClass,GB:AllocatedStorage,MultiAZ:MultiAZ,PubliclyAccessible:PubliclyAccessible,Terenkripsi:StorageEncrypted,AZ:AvailabilityZone}
+----------------------------------------
+|          DescribeDBInstances         |
++---------------------+----------------+
+|  AZ                 |  us-east-1a    |
+|  GB                 |  20            |
+|  Kelas              |  db.t3.micro   |
+|  Mesin              |  mysql         |
+|  MultiAZ            |  False         |
+|  Nama               |  lostfound-db  |
+|  PubliclyAccessible |  False         |
+|  Status             |  available     |
+|  Terenkripsi        |  True          |
+|  Versi              |  8.4.13        |
++---------------------+----------------+
+

@@ -1,0 +1,15 @@
+$ aws ec2 describe-security-groups --group-ids sg-0039b3d3740c0046c --query SecurityGroups[].{Nama:GroupName,ID:GroupId,Inbound:IpPermissions[].{Protokol:IpProtocol,Port:FromPort,DariIP:IpRanges[0].CidrIp,DariSG:UserIdGroupPairs[0].GroupId}}
+-----------------------------------------------
+|           DescribeSecurityGroups            |
++----------------------------+----------------+
+|             ID             |     Nama       |
++----------------------------+----------------+
+|  sg-0039b3d3740c0046c      |  lf-alb-sg     |
++----------------------------+----------------+
+||                  Inbound                  ||
+|+------------+---------+-------+------------+|
+||   DariIP   | DariSG  | Port  | Protokol   ||
+|+------------+---------+-------+------------+|
+||  0.0.0.0/0 |  None   |  80   |  tcp       ||
+|+------------+---------+-------+------------+|
+

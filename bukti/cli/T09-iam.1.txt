@@ -1,0 +1,10 @@
+$ aws ec2 describe-instances --filters Name=tag:Name,Values=lostfound-web-asg Name=instance-state-name,Values=running --query Reservations[].Instances[].{Instance:InstanceId,Tipe:InstanceType,IAM:IamInstanceProfile.Arn,IMDSv2:MetadataOptions.HttpTokens,AZ:Placement.AvailabilityZone}
+--------------------------------------------------------------------------------------------------------------------------------
+|                                                       DescribeInstances                                                      |
++------------+-----------------------------------------------------------------+-----------+----------------------+------------+
+|     AZ     |                               IAM                               |  IMDSv2   |      Instance        |   Tipe     |
++------------+-----------------------------------------------------------------+-----------+----------------------+------------+
+|  us-east-1b|  arn:aws:iam::ACCOUNT_ID:instance-profile/LabInstanceProfile  |  required |  i-00d78fb58b52fa9da |  t3.micro  |
+|  us-east-1a|  arn:aws:iam::ACCOUNT_ID:instance-profile/LabInstanceProfile  |  required |  i-00157815c94ae3e90 |  t3.micro  |
++------------+-----------------------------------------------------------------+-----------+----------------------+------------+
+

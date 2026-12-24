@@ -1,0 +1,17 @@
+$ bash infra/07-cek-keamanan.sh
+OK     RDS Public access: No
+OK     RDS terenkripsi
+OK     RDS Single-AZ (bukan HA)
+OK     S3 Block Public Access: On
+OK     S3 terenkripsi
+OK     lf-web-sg: 22 dari satu IP mahasiswa
+OK     lf-db-sg: 3306 dari lf-web-sg
+OK     lf-alb-sg: 80 dari publik
+OK     lf-web-sg: 80 dari lf-alb-sg
+OK     i-06f629f0ff806ee78 memakai LabInstanceProfile
+OK     i-06f629f0ff806ee78 wajib IMDSv2
+OK     i-00d78fb58b52fa9da memakai LabInstanceProfile
+OK     i-00d78fb58b52fa9da wajib IMDSv2
+OK     i-00157815c94ae3e90 memakai LabInstanceProfile
+OK     i-00157815c94ae3e90 wajib IMDSv2
+OK     Tidak ada rahasia di source

@@ -1,0 +1,42 @@
+This is ApacheBench, Version 2.3 <$Revision: 1903618 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking lostfound-alb-487449710.us-east-1.elb.amazonaws.com (be patient)
+
+
+Server Software:        Apache
+Server Hostname:        lostfound-alb-487449710.us-east-1.elb.amazonaws.com
+Server Port:            80
+
+Document Path:          /
+Document Length:        Variable
+
+Concurrency Level:      10
+Time taken for tests:   51.709 seconds
+Complete requests:      200
+Failed requests:        0
+Total transferred:      5128500 bytes
+HTML transferred:       4987300 bytes
+Requests per second:    3.87 [#/sec] (mean)
+Time per request:       2585.434 [ms] (mean)
+Time per request:       258.543 [ms] (mean, across all concurrent requests)
+Transfer rate:          96.86 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:      240  254   9.9    251     326
+Processing:   533 2239 274.0   2284    2553
+Waiting:      287 1165 543.8   1067    2107
+Total:        784 2492 274.3   2537    2812
+
+Percentage of the requests served within a certain time (ms)
+  50%   2537
+  66%   2553
+  75%   2560
+  80%   2567
+  90%   2583
+  95%   2622
+  98%   2649
+  99%   2656
+ 100%   2812 (longest request)

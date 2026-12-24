@@ -1,0 +1,2 @@
+$ curl -s -o /dev/null -w '%{http_code}' https://lostfound-foto-3f85f472.s3.amazonaws.com/foto/0b2aca4295cc5ac25622a61bd3bd8599.jpg
+403

@@ -1,0 +1,10 @@
+$ aws elbv2 describe-target-health --target-group-arn arn:aws:elasticloadbalancing:us-east-1:ACCOUNT_ID:targetgroup/lostfound-tg/61b6605f9ce51f95 --query TargetHealthDescriptions[].{Target:Target.Id,Port:Target.Port,Status:TargetHealth.State}
+--------------------------------------------
+|           DescribeTargetHealth           |
++------+-----------+-----------------------+
+| Port |  Status   |        Target         |
++------+-----------+-----------------------+
+|  80  |  healthy  |  i-00157815c94ae3e90  |
+|  80  |  healthy  |  i-00d78fb58b52fa9da  |
++------+-----------+-----------------------+
+

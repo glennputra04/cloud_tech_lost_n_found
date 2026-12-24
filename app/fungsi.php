@@ -41,6 +41,7 @@ function ikon(string $nama, string $kelas = 'size-5'): string
         'menu'    => '<path d="M4 7h16M4 12h16M4 17h16"/>',
         'mata'    => '<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12Z"/><circle cx="12" cy="12" r="3"/>',
         'tautan'  => '<path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/>',
+        'filter'  => '<path d="M4 5h16l-6.500 7.500V18l-3 2v-7.500z"/>',
         'cek'     => '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
     ][$nama];
     return '<svg class="' . $kelas . ' shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $gambar . '</svg>';

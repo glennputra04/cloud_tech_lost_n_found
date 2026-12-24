@@ -169,14 +169,19 @@ Rencana:
 - ApacheBench: `C:\xampp\apache\bin\ab.exe -n 200 -c 10`.
 - `lab.sh start` menunggu RDS available sebelum menyalakan ASG.
 
-## Tahap 10: SEBAGIAN (2026-12-24)
+## Tahap 10: BAGIAN ASISTEN SELESAI (2026-12-24), menunggu pengguna
 
 - 10A selesai: `laporan/Laporan-Lost-Found-Kampus.docx` (dari template dosen, bagian yang belum terisi disorot kuning `[ISI: ...]`) dan `laporan/arsitektur.svg/.png`. Mulai sekarang edit file Word itu langsung, jangan dibuat ulang, karena pengguna mengisinya.
 - Nama file screenshot dan lokasi Console-nya ada di Lampiran F laporan. Simpan di `bukti/`.
 - Estimasi dari harga resmi: 1 bulan penuh USD 63.46, 10 hari penuh USD 20.86, rencana hemat USD 7.29. Biaya aktual belum ada, jangan dikarang. API Cost Explorer ditagih per panggilan, jadi pengguna membaca angkanya di halaman lab.
-- 10B: presentasi 5-7 menit dan ZIP source/bukti tanpa rahasia. 10C: skrip cleanup, dijalankan hanya setelah semua bukti ada dan pengguna mengizinkan.
+- Bukti: 13 gambar di `bukti/` dari keluaran AWS CLI asli dan browser (teksnya di `bukti/cli/`, IP rumah dan ID akun disamarkan), sudah ditempel di Lampiran F. Belum ada `E02-budget.png` dan `T10-cleanup.png`.
+- Koreksi laporan: alarm `lostfound-target-tidak-sehat` berbunyi 16:25:38 karena data 16:22 (dua server baru belum sehat), BUKAN karena uji terminate 16:24. Saat uji, yang turun adalah HealthyHostCount (2, 1, 2).
+- Data contoh di web atas izin pengguna, JANGAN DIHAPUS: laporan 43 sampai 46 dan satu klaim menunggu di laporan 44. Akun tambahan `mahasiswa.dua@example.com`.
+- Presentasi 11 slide dengan catatan bicara 7 menit: https://claude.ai/artifact/1S4zbZgsVBbPr4gWCVAAJh (privat). Yang kosong: nama dan NIM di sampul, biaya aktual di slide 9.
+- `bin/buat-zip.sh` membuat ZIP source dan bukti di `pengumpulan/` (diabaikan Git) setelah memeriksa rahasia. Jalankan ulang setelah E02 dan T10 ada.
+- `infra/10-hapus-semua.sh`: mode daftar sudah dicoba dan lengkap. Mode `--hapus` BELUM PERNAH dijalankan. Jalankan hanya setelah semua bukti ada dan pengguna mengizinkan.
 
-## Tampilan baru (2026-12-24): SELESAI DI LAPTOP, BELUM DI AWS
+## Tampilan baru (2026-12-24): SUDAH TAYANG DI AWS LEWAT ALB
 
 - `public/login.php` dan `public/daftar.php` terpisah. Beranda baru: hero dengan lensa yang mengikuti kursor, kategori bergambar, contoh skor Jaccard, contoh pemeriksaan klaim. Interaksi ada di `public/assets/app.js`.
 - Animasi (tema: cahaya yang mencari): lensa menyapu foto saat beranda dibuka, foto menyala bergiliran, filter status tanpa muat ulang (fetch, kartunya bergeser), foto dipindai lalu labelnya keluar, permainan "jadi admin" untuk tiga klaim, kata berganti di ajakan. Semua berhenti sendiri dan mati kalau pengguna memilih "kurangi gerakan".
@@ -187,7 +192,15 @@ Rencana:
 - Foto CC0 di `public/assets/img/`, sumbernya di `KREDIT-GAMBAR.md`.
 - Skill Impeccable (v4.13.20) ada di `.claude/skills/impeccable` atas permintaan pengguna: hanya panduan, hook dan program pengunduhnya tidak dipasang atau dijalankan. Diabaikan Git.
 - CSP tidak mengizinkan atribut style di HTML. Ubah gaya lewat kelas atau lewat `el.style` di JavaScript.
-- Supaya tampil di AWS: nyalakan `lostfound-web-dev`, `04-deploy.sh`, uji, `08-buat-ami.sh`, lalu instance refresh ASG. Butuh izin pengguna.
+- Sudah di `lostfound-web-dev`: uji alur 64 lulus 0 gagal, foto asli S3 + Rekognition lolos, 5 halaman di browser tanpa galat. AMI `ami-0de1e46739f45f7b3`, Launch Template versi 2 (default). AMI lama `ami-040ad0d2b6e60ad01` (versi 1) disimpan untuk kembali ke desain lama.
+- **Instance refresh DITOLAK Learner Lab** (`autoscaling:StartInstanceRefresh`, explicit deny). Gantinya: ASG 2 -> 4 -> 2, semua akses selama proses 200 (216 + 33). Server sekarang `i-00157815c94ae3e90` (1a) dan `i-00d78fb58b52fa9da` (1b), versi 3. `lostfound-web-dev` dan "Web Server 1" di-stop.
+- `infra/09-ganti-server.sh` mengotomatiskan cara itu. Sudah dijalankan utuh: 53 dari 53 akses 200, sekitar 6 menit termasuk pembuatan AMI.
+- Dashboard admin (`app/views/grafik.php`, SVG dari server): laporan per hari 14 hari, status, label terbanyak, klik status memfilter tabel. "Saring" menjadi "Filter" dengan ikon. AMI `ami-0efc675451d9599e3`, Launch Template versi 3 (default). Uji: lokal 68, EC2 64, dashboard lewat ALB lulus semua.
+- Uji lewat ALB sesudah penggantian: 64 lulus 0 gagal, foto S3 dan Rekognition lolos, 5 halaman di browser tanpa galat, kedua hostname bergantian 5:5, dua alarm OK.
+- ApacheBench desain baru (`bukti/apachebench-4` dan `-5`, 1 laporan): 125,53 req/dtk dari EC2 pengembangan, 3,87 dari laptop, 0 gagal. Pakai `ab -l`, karena panjang halaman berbeda menurut hostname dan tanpa `-l` dihitung gagal. Laporan Word memuat kedua hasil.
+- Akun demo untuk screenshot dan presentasi, dibuat atas permintaan pengguna, JANGAN DIHAPUS: `admin.kampus@example.com` (admin) dan `mahasiswa.demo@example.com`. Password di `~/.lostfound/akun-demo`, jangan ditulis di folder proyek.
+- Database berisi data asli pengguna (akun id 34, laporan "Laptop" id 26). Uji hanya boleh menghapus akun `@example.com` buatannya sendiri.
+- Unggahan di atas 6 MB (`post_max_size`) ke `lapor.php` menggantung sampai 60 detik, juga lewat ALB (3 dari 3). Di browser biasa tidak terjadi karena JavaScript menolak foto di atas 5 MB lebih dulu. BELUM diperbaiki; butuh ubah PHP/Apache lalu AMI baru.
 
 ## Setup alat lokal (laptop Windows pengguna)
 
@@ -206,5 +219,5 @@ Rencana:
 
 ## Langkah berikutnya
 
-1. Pengguna: isi data asli di web (1 admin, 2 mahasiswa, beberapa laporan berfoto, satu klaim), ambil 14 screenshot, catat biaya aktual, isi bagian kuning di laporan.
-2. 10B lalu 10C.
+1. Pengguna: `bukti/E02-budget.png` dan biaya aktual dari halaman lab, isi bagian kuning di laporan (identitas, tanggal, biaya, pernyataan AI, kontribusi), isi sampul dan slide biaya, latihan atau rekam presentasi.
+2. Setelah bukti lengkap dan pengguna mengizinkan: cleanup, `T10-cleanup.png`, isi baris T10 di laporan, ulangi `bin/buat-zip.sh`.

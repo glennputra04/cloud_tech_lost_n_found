@@ -1,0 +1,10 @@
+$ aws cloudwatch describe-alarms --alarm-name-prefix lostfound --query MetricAlarms[].{Nama:AlarmName,Metrik:MetricName,Batas:Threshold,Periode:Period,Status:StateValue}
+--------------------------------------------------------------------------------------
+|                                   DescribeAlarms                                   |
++-------+----------------------+--------------------------------+----------+---------+
+| Batas |       Metrik         |             Nama               | Periode  | Status  |
++-------+----------------------+--------------------------------+----------+---------+
+|  70.0 |  CPUUtilization      |  lostfound-cpu-tinggi          |  300     |  OK     |
+|  1.0  |  UnHealthyHostCount  |  lostfound-target-tidak-sehat  |  60      |  OK     |
++-------+----------------------+--------------------------------+----------+---------+
+

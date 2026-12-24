@@ -28,3 +28,17 @@
 - Uji dari dalam AWS dijalankan di salah satu web server, jadi server itu ikut terbebani oleh alat ujinya.
 - Uji diulang dari laptop: 3,89 permintaan per detik, 0 gagal.
 - Saat diuji, Beranda hanya berisi satu laporan. Dengan lebih banyak foto, angkanya bisa berbeda.
+
+### Diulang setelah desain baru tayang (2026-12-24)
+
+| Parameter | Dari laptop | Dari EC2 pengembangan |
+|---|---|---|
+| Complete requests | 200 | 200 |
+| Failed requests | 0 | 0 |
+| Requests per second | 3,87 | 125,53 |
+| Mean time per request | 2585 ms | 80 ms |
+| Transfer rate | 96,86 KB/s | 3143,43 KB/s |
+
+- Perintah: `ab -l -n 200 -c 10`. Opsi `-l` dipakai karena panjang halaman berbeda sesuai hostname server.
+- Alat uji kali ini tidak berjalan di web server, jadi angkanya tidak sepenuhnya sebanding dengan tabel sebelumnya.
+- Beranda berisi satu laporan.

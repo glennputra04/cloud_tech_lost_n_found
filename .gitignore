@@ -15,3 +15,6 @@ OneDrive_*.zip
 
 # Alat bantu desain, bukan bagian aplikasi
 .claude/
+
+# ZIP untuk dikumpulkan, dibuat oleh bin/buat-zip.sh
+pengumpulan/

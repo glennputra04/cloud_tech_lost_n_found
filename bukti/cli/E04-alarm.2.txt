@@ -1,0 +1,10 @@
+$ aws cloudwatch describe-alarm-history --alarm-name lostfound-target-tidak-sehat --history-item-type StateUpdate --start-date 2026-12-24T09:20:00Z --end-date 2026-12-24T09:30:00Z --query AlarmHistoryItems[].{Waktu:Timestamp,Perubahan:HistorySummary}
+------------------------------------------------------------------------
+|                         DescribeAlarmHistory                         |
++---------------------------------+------------------------------------+
+|            Perubahan            |               Waktu                |
++---------------------------------+------------------------------------+
+|  Alarm updated from ALARM to OK |  2026-12-24T16:26:38.645000+07:00  |
+|  Alarm updated from OK to ALARM |  2026-12-24T16:25:38.645000+07:00  |
++---------------------------------+------------------------------------+
+

@@ -150,9 +150,12 @@ Catatan:
 | `infra/08-tutup-akses-langsung.sh` | Web hanya bisa dibuka lewat ALB |
 | `infra/08-hapus-alb.sh` | Hapus ALB supaya tidak ditagih |
 | `infra/09-buat-asg.sh` | Auto Scaling Group dengan 2 web server |
+| `infra/09-ganti-server.sh` | Mengganti kedua web server dengan AMI terbaru |
 | `infra/09-uji-recovery.sh` | **Menghapus satu web server** untuk menguji pemulihan. Hasilnya masuk ke `bukti/` |
 | `infra/07-buat-alarm.sh` | Alarm CPU untuk EC2 pengembangan. Setelah ada ASG, alarmnya diatur `09-buat-asg.sh` |
 | `infra/07-cek-keamanan.sh` | Tinjauan keamanan, hanya membaca |
+| `infra/10-hapus-semua.sh` | Cleanup akhir. Tanpa opsi hanya menampilkan daftar, dengan `--hapus` **menghapus semuanya** |
+| `bin/buat-zip.sh` | ZIP source dan bukti ke folder `pengumpulan/`, setelah memeriksa tidak ada rahasia. Ulangi setiap isinya berubah |
 
 Skrip `buat` aman dijalankan ulang: resource yang sudah ada tidak dibuat dua kali.
 
@@ -170,7 +173,13 @@ Kedua web server dibuat dari AMI, jadi perubahan kode harus masuk ke AMI baru:
    ```
 
 4. Tunggu AMI `available` (`gitbash infra/08-cek-alb.sh`).
-5. Di Console, buka **EC2 > Auto Scaling Groups > lostfound-asg > Instance refresh > Start instance refresh**. Server diganti bertahap.
+5. Ganti kedua server, beberapa menit. ASG naik sementara ke 4 server, lalu kembali ke 2 dan server lama dihapus:
+
+   ```powershell
+   gitbash infra/09-ganti-server.sh
+   ```
+
+   Tombol **Instance refresh** di Console tidak bisa dipakai karena ditolak Learner Lab.
 6. Stop lagi `lostfound-web-dev`.
 
 ## 6. File rahasia
@@ -180,3 +189,25 @@ Jangan dikirim ke siapa pun, dan jangan dimasukkan ke folder proyek, Git, atau s
 - `C:\Users\Hp\.aws\credentials`: kredensial lab, berganti setiap sesi
 - `C:\Users\Hp\.lostfound\`: password database dan ID akun lab
 - `C:\Users\Hp\.ssh\labsuser.pem`: kunci SSH
+
+## 7. Cleanup setelah dinilai
+
+**Menghapus semuanya secara permanen, termasuk isi database dan foto.** Lakukan setelah semua bukti tersimpan dan laporan lengkap.
+
+1. Ambil screenshot biaya dari halaman lab, simpan sebagai `bukti/E02-budget.png`.
+2. Lihat dulu apa yang akan dihapus. Perintah ini tidak menghapus apa pun:
+
+   ```powershell
+   gitbash infra/10-hapus-semua.sh
+   ```
+
+3. Kalau daftarnya sudah benar, jalankan ini dan ketik `HAPUS` saat diminta. Perkiraannya 10 sampai 20 menit, paling lama di RDS:
+
+   ```powershell
+   gitbash infra/10-hapus-semua.sh --hapus
+   ```
+
+4. Kalau berhenti di tengah jalan, jalankan lagi perintah yang sama. Skrip melanjutkan dari sisanya.
+5. Screenshot hasil akhirnya untuk `bukti/T10-cleanup.png`, periksa Region lain di Console, lalu catat budget akhir.
+
+EC2 "Web Server 1" bukan bagian proyek, jadi tidak ikut dihapus.
