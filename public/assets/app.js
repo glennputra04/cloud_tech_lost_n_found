@@ -77,7 +77,7 @@ semua('[data-senter]').forEach((hero) => {
       temuan.hidden = false;
       temuan.style.left = Math.min(rx - 80, hero.clientWidth - temuan.offsetWidth - 16) + 'px';
       temuan.style.top = ry - 110 + 'px';
-      petunjuk.textContent = 'Kamu menemukannya. Pemilik barang hilang juga berharap begitu.';
+      petunjuk.textContent = 'Kamu menemukannya!';
     }
     jalan = mulai > 0 || Math.hypot(tuju[0] - kini[0], tuju[1] - kini[1]) > 0.5;
     if (jalan) requestAnimationFrame(gambar);

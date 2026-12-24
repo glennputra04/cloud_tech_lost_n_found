@@ -4,7 +4,7 @@
 </div>
 <footer class="bg-indigo-950 text-indigo-200">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-4 py-8 text-sm">
-        <span class="font-semibold text-white">Lost &amp; Found Kampus</span>
+        <span class="font-semibold text-white">UniSeek</span>
         <span>Dilayani oleh server <strong class="font-medium text-white"><?= e(gethostname() ?: 'tidak diketahui') ?></strong></span>
     </div>
 </footer>

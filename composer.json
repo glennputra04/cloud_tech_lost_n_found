@@ -1,6 +1,6 @@
 {
     "name": "lostfound/kampus",
-    "description": "Lost & Found Kampus",
+    "description": "UniSeek, aplikasi lost and found kampus",
     "type": "project",
     "require": {
         "php": ">=8.2",

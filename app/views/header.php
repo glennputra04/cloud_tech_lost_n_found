@@ -6,7 +6,7 @@ $tautan = fn(string $hal) => 'flex min-h-11 items-center rounded-lg px-3 text-sm
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= e($judul) ?> | Lost &amp; Found Kampus</title>
+    <title><?= e($judul) ?> | UniSeek</title>
     <link rel="icon" href="<?= aset('ikon.svg') ?>" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +20,7 @@ $tautan = fn(string $hal) => 'flex min-h-11 items-center rounded-lg px-3 text-sm
     <nav class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-1 px-4 py-2.5" aria-label="Navigasi utama">
         <a href="index.php" class="mr-auto flex items-center gap-2.5 py-1 font-bold tracking-tight text-slate-900">
             <span class="grid size-9 place-items-center rounded-xl bg-indigo-600 text-white"><?= ikon('cari') ?></span>
-            Lost &amp; Found Kampus
+            <span class="text-lg">Uni<span class="text-indigo-600">Seek</span></span>
         </a>
         <button type="button" data-menu="menu" aria-expanded="false" aria-controls="menu" aria-label="Menu" class="grid size-11 place-items-center rounded-lg text-slate-700 hover:bg-slate-100 md:hidden"><?= ikon('menu', 'size-6') ?></button>
         <div id="menu" class="hidden w-full flex-col gap-1 pb-2 pt-3 md:flex md:w-auto md:flex-row md:items-center md:p-0">

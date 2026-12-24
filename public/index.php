@@ -150,8 +150,7 @@ tampilkan('header', ['judul' => 'Beranda', 'penuh' => true]);
                 <div class="flex-1"><div class="h-3 overflow-hidden rounded-full bg-white/15"><div class="batang" data-batang></div></div>
                 <p class="mt-2 text-sm text-indigo-200"><span data-hitung>2 label sama dari 5 label berbeda</span>. <span data-arti>Muncul di &ldquo;Mungkin cocok&rdquo;.</span></p></div>
             </div>
-            <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
-                <p class="text-sm text-indigo-200">Ini contoh, bukan laporan sungguhan.</p>
+            <div class="mt-5 flex justify-end">
                 <button type="button" class="tombol-garis" data-pindai hidden>Pindai ulang</button>
             </div>
         </div>
@@ -192,7 +191,6 @@ tampilkan('header', ['judul' => 'Beranda', 'penuh' => true]);
                 </div>
             </div>
         </div>
-        <p class="mt-3 text-sm text-slate-600">Ini contoh, bukan laporan sungguhan.</p>
     </div>
     <div>
         <h2 id="j-cara" class="judul">Hanya pemilik asli yang bisa mengambil</h2>

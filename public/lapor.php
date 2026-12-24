@@ -49,7 +49,6 @@ tampilkan('header', ['judul' => 'Lapor Barang']);
 <div class="grid items-start gap-10 lg:grid-cols-[1fr_20rem]" data-lapor>
 <div>
     <h1 class="text-3xl font-bold tracking-tight text-slate-900">Lapor barang</h1>
-    <p class="mt-2 text-slate-600">Semua kolom wajib diisi.</p>
     <form method="post" enctype="multipart/form-data" class="mt-8 space-y-6">
         <?= input_csrf() ?>
         <?php tampilkan('error', ['error' => $error]) ?>
@@ -70,7 +69,7 @@ tampilkan('header', ['judul' => 'Lapor Barang']);
         <div>
             <label for="deskripsi" class="label">Deskripsi</label>
             <textarea id="deskripsi" name="deskripsi" required maxlength="2000" rows="3" data-hitung="h-deskripsi" aria-describedby="p-deskripsi" class="isian"><?= e($isi['deskripsi']) ?></textarea>
-            <p id="p-deskripsi" class="petunjuk">Tampil untuk semua orang. Jangan tulis ciri rahasianya di sini. <span id="h-deskripsi" class="tabular-nums"></span></p>
+            <p id="p-deskripsi" class="petunjuk">Cukup tulis informasi umum barangnya, seperti warna, merek, atau ukuran. Jangan cantumkan informasi pribadi atau ciri rahasia. <span id="h-deskripsi" class="tabular-nums"></span></p>
         </div>
         <div class="grid gap-5 sm:grid-cols-2">
             <div>
@@ -78,7 +77,7 @@ tampilkan('header', ['judul' => 'Lapor Barang']);
                 <input id="lokasi" name="lokasi" required maxlength="150" placeholder="Contoh: Perpustakaan lantai 2" value="<?= e($isi['lokasi']) ?>" class="isian">
             </div>
             <div>
-                <label for="tanggal" class="label">Tanggal hilang atau ditemukan</label>
+                <label for="tanggal" class="label">Tanggal hilang / ditemukan</label>
                 <input id="tanggal" name="tanggal" type="date" value="<?= e($isi['tanggal']) ?>" required max="<?= date('Y-m-d') ?>" class="isian">
                 <div class="mt-2 flex gap-2">
                     <button type="button" class="pil" data-tanggal="<?= date('Y-m-d') ?>">Hari ini</button>
@@ -95,7 +94,7 @@ tampilkan('header', ['judul' => 'Lapor Barang']);
                    class="block max-w-full text-sm text-slate-600 file:mr-3 file:rounded-xl file:border-0 file:bg-indigo-600 file:min-h-11 file:px-4 file:text-sm file:font-semibold file:text-white hover:file:bg-indigo-700">
                 <img id="preview-foto" alt="Preview foto yang dipilih" class="max-h-56 rounded-xl" hidden>
             </div>
-            <p id="p-foto" class="petunjuk">JPG atau PNG, maksimal 5 MB. Data lokasi di dalam foto dihapus otomatis.</p>
+            <p id="p-foto" class="petunjuk">JPG atau PNG, maksimal 5 MB.</p>
             <p id="e-foto" role="alert" class="mt-1.5 text-sm text-red-700" hidden></p>
         </div>
         <div class="rounded-2xl bg-amber-50 p-5">
@@ -106,8 +105,8 @@ tampilkan('header', ['judul' => 'Lapor Barang']);
         <button class="tombol w-full disabled:opacity-60" data-tunggu="Mengirim laporan">Kirim laporan</button>
     </form>
 </div>
-<aside class="sticky top-24 hidden lg:block" aria-hidden="true">
-    <p class="label">Tampilan di daftar barang</p>
+<aside class="hidden lg:block" aria-hidden="true">
+    <p class="label">Tampilan</p>
     <div class="kartu pointer-events-none">
         <span class="relative block">
             <span class="grid aspect-4/3 place-items-center bg-indigo-50 text-indigo-300"><?= ikon('foto', 'size-12') ?></span>

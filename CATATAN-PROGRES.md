@@ -1,4 +1,6 @@
-# Catatan Progres: Lost & Found Kampus
+# Catatan Progres: UniSeek
+
+> **Nama baru (2026-12-25):** pengguna mengganti nama aplikasi dari "Lost & Found Kampus" menjadi **UniSeek**. Yang berubah hanya nama yang dilihat orang (web, dokumen, presentasi). Resource AWS, database, `/var/www/lostfound`, nama ZIP, dan nama file laporan TETAP. SUDAH TAYANG di AWS bersama ubahan teks di `lapor.php`, `index.php`, dan `app.js`: AMI `ami-09a62625f9b8bc2e4`, Launch Template versi 4 (default), server `i-0e1623e3dd3b0aa99` (1a) dan `i-0beeb78f3e686b478` (1b). Uji: lokal 68, EC2 64, ALB 64, semua lulus. 31 dari 31 akses 200 selama penggantian. Bukti E05-aplikasi, E05-dashboard-admin, T02, dan T06 diambil ulang 25 Des 00:21, laporan dan presentasi sudah memakai yang baru. T05 dan bukti CLI lain tetap dari 24 Des, jadi ID server di dalamnya adalah server sebelumnya. `PENJELASAN.md/.docx` adalah panduan belajar pribadi, tidak ikut ZIP.
 
 File serah terima untuk melanjutkan sesi mentoring. Tidak berisi kredensial.
 Terakhir diperbarui: 2026-12-24, tahap 10 berjalan: draf laporan dan diagram selesai, screenshot belum ada. ALB, ASG (2 EC2), DAN RDS MENYALA DAN DITAGIH.

@@ -1,6 +1,8 @@
 # Panduan Menjalankan Lab
 
-Panduan singkat untuk menyalakan, menghentikan, dan memindahkan proyek Lost & Found Kampus.
+Ingin memahami cara kerja proyeknya dulu? Baca `PENJELASAN.md`.
+
+Panduan singkat untuk menyalakan, menghentikan, dan memindahkan proyek UniSeek. Nama aplikasinya UniSeek (Uni dari universitas, Seek berarti mencari). Nama resource di AWS tetap memakai awalan `lostfound-`, karena skrip bergantung pada nama itu.
 
 ## Cara menjalankan perintah
 
@@ -131,7 +133,7 @@ Catatan:
 
 - Tanya dosen dulu apakah boleh ganti akun, terutama kalau akunnya milik orang lain.
 - Biaya di kedua akun perlu dilaporkan.
-- Resource di akun lama tidak ikut terhapus. Hapus manual lewat Console kalau akunnya masih bisa dibuka.
+- Resource di akun lama tidak ikut terhapus. Kalau akun lama tidak dipakai lagi, jalankan cleanup di bagian 7 **sebelum** mengganti kredensial.
 - Bucket di akun baru punya nama berbeda. Skrip deploy mencarinya sendiri.
 
 ## 5. Daftar skrip

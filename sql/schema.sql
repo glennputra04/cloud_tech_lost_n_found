@@ -1,4 +1,4 @@
--- Skema database Lost & Found Kampus (MySQL 8.4)
+-- Skema database UniSeek (MySQL 8.4)
 -- Aman diulang: tabel yang sudah ada tidak dihapus.
 -- Semua waktu disimpan dalam UTC, diubah ke WIB saat ditampilkan.
 SET NAMES utf8mb4;

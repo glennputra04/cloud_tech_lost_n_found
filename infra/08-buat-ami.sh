@@ -14,7 +14,7 @@ ID=$(<"$T/id") SG=$(<"$T/sg") LT=$(<"$T/lt")
 
 NAMA="lostfound-web-$(date -u +%Y%m%d-%H%M%S)"
 TAGS="Tags=[{Key=Name,Value=$NAMA},{Key=Project,Value=lostfound}]"
-AMI=$(q ec2 create-image --instance-id "$ID" --name "$NAMA" --description "Lost and Found Kampus" \
+AMI=$(q ec2 create-image --instance-id "$ID" --name "$NAMA" --description "UniSeek" \
   --tag-specifications "ResourceType=image,$TAGS" "ResourceType=snapshot,$TAGS" --query ImageId)
 echo "AMI              $AMI ($NAMA), butuh beberapa menit"
 

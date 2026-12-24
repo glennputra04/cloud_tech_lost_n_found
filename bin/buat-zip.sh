@@ -10,7 +10,7 @@ mkdir -p "$S" "$B" pengumpulan
 cp -r app bin infra public sql composer.json composer.lock package.json package-lock.json config.example.php .gitignore PANDUAN.md KREDIT-GAMBAR.md "$S/"
 cp -r bukti/. "$B/"; cp laporan/arsitektur.png "$B/E03-arsitektur.png"
 cat >"$S/README.md" <<'R'
-# Lost & Found Kampus
+# UniSeek
 
 Aplikasi PHP untuk melaporkan, mencari, dan mengklaim barang hilang di kampus. Berjalan di AWS: ALB, dua EC2 (Auto Scaling Group, dua AZ), RDS MySQL Single-AZ, S3 privat, Rekognition, dan CloudWatch.
 
@@ -25,6 +25,8 @@ Aplikasi PHP untuk melaporkan, mencari, dan mengklaim barang hilang di kampus. B
 Pemasangan: jalankan `composer install`, salin `config.example.php` menjadi file konfigurasi di luar web root, lalu isi nilainya. Langkah lengkap ada di `PANDUAN.md`. Password dan kredensial tidak disertakan.
 
 High availability hanya berlaku untuk web server. Database memakai satu instance.
+
+UniSeek adalah nama aplikasinya. Resource AWS, database, dan nama ZIP memakai nama awal proyek, `lostfound` atau `lost-found-kampus`.
 R
 
 # Pemeriksaan rahasia. Nilainya dibaca dari luar folder proyek dan tidak pernah ditampilkan.
