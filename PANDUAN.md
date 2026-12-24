@@ -38,21 +38,34 @@ Setelah itu semua perintah di bawah bisa dipakai apa adanya.
 
 7. Kalau muncul "EC2 di luar proyek sedang menyala", itu server lama yang ikut hidup saat Start Lab. Matikan lewat Console: **EC2 > Instances > Web Server 1 > Instance state > Stop**. Matikan juga `lostfound-web-dev` dengan cara yang sama kalau sedang tidak dipakai.
 
-Web dibuka lewat alamat ALB. Kalau ALB sudah dihapus, buat lagi setelah RDS `available`, lalu lihat alamatnya:
+### Kalau ALB sudah dihapus
 
-```powershell
-gitbash infra/08-buat-alb.sh
-gitbash infra/08-cek-alb.sh
-```
+Ikuti langkah 1 sampai 4 di atas, lalu:
+
+1. `gitbash infra/lab.sh start` untuk menyalakan database.
+2. Ulangi `gitbash infra/lab.sh status` sampai RDS `available`.
+3. `gitbash infra/08-buat-alb.sh` untuk membuat ALB. Alamat web yang baru muncul di baris terakhir.
+4. `gitbash infra/lab.sh start` sekali lagi untuk membuat kedua web server.
+5. Ulangi `gitbash infra/08-cek-alb.sh` sampai kedua target `healthy` dan akses web `HTTP 200`.
+
+Alamat webnya berubah, jadi ganti juga di laporan, presentasi, dan screenshot yang memuat alamat lama.
 
 ## 2. Setiap selesai bekerja
 
-Ambil semua screenshot ALB dulu, lalu:
+**Berhenti biasa.** Alamat web tetap sama. Sisa biaya sekitar USD 0,9 per hari:
+
+```powershell
+gitbash infra/lab.sh stop
+```
+
+**Berhenti paling hemat.** ALB ikut dihapus, jadi alamat web berubah. Sisa biaya sekitar USD 0,1 per hari untuk disk database, disk EC2, dan AMI:
 
 ```powershell
 gitbash infra/08-hapus-alb.sh
 gitbash infra/lab.sh stop
 ```
+
+Data aman di kedua cara. Angkanya estimasi dari harga resmi, bukan tagihan. Biaya baru berhenti sepenuhnya setelah cleanup di bagian 7.
 
 **Jangan mengandalkan tombol End Lab saja.** RDS tetap menyala dan ditagih walaupun sesi lab habis.
 

@@ -1,5 +1,7 @@
 # Catatan Progres: UniSeek
 
+> **Kondisi AWS sejak 2026-12-25 00:50 WIB:** semua dimatikan atas izin pengguna. ALB dan alarm target DIHAPUS, ASG 0 server, RDS stopped (AWS menyalakannya lagi otomatis sekitar 1 Januari 2027), semua EC2 stopped. Data aman. Cara menyalakan: PANDUAN bagian "Kalau ALB sudah dihapus" (belum pernah diuji utuh). Setelah itu alamat ALB baru: perbarui bukti T06, T02 bila perlu, laporan, dan catatan ini.
+
 > **Nama baru (2026-12-25):** pengguna mengganti nama aplikasi dari "Lost & Found Kampus" menjadi **UniSeek**. Yang berubah hanya nama yang dilihat orang (web, dokumen, presentasi). Resource AWS, database, `/var/www/lostfound`, nama ZIP, dan nama file laporan TETAP. SUDAH TAYANG di AWS bersama ubahan teks di `lapor.php`, `index.php`, dan `app.js`: AMI `ami-09a62625f9b8bc2e4`, Launch Template versi 4 (default), server `i-0e1623e3dd3b0aa99` (1a) dan `i-0beeb78f3e686b478` (1b). Uji: lokal 68, EC2 64, ALB 64, semua lulus. 31 dari 31 akses 200 selama penggantian. Bukti E05-aplikasi, E05-dashboard-admin, T02, dan T06 diambil ulang 25 Des 00:21, laporan dan presentasi sudah memakai yang baru. T05 dan bukti CLI lain tetap dari 24 Des, jadi ID server di dalamnya adalah server sebelumnya. `PENJELASAN.md/.docx` adalah panduan belajar pribadi, tidak ikut ZIP.
 
 File serah terima untuk melanjutkan sesi mentoring. Tidak berisi kredensial.
